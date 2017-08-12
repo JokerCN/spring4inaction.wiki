@@ -29,6 +29,7 @@
 4. profile bean是什么? 如何使用?
    可以将不同的bean的定义整理到一个或多个profile中，在将应用部署到每个环境时，确保对应的profile处于激活状态。
    在Java配置中，可以使用`@Profile`注解指定某个bean属于哪一个profile，如:
+****
    (1)`@Profile`注解修饰类级别，这意味着这个Spring配置类中的bean只有在dev profile激活时才会创建。如果
       `dev` profile没有被激活，则该配置类中所有带有`@Bean`注解的方法都会被忽略。
    ```java
@@ -41,3 +42,20 @@
        }
    }
    ```
+   (2)`@Profile`注解修饰方法级别，与`@Bean`注解一同使用:
+   ```java
+   @Bean
+   @Profile("dev")
+   public DataSource embeddedDataSource(){
+       ...
+   }
+
+   @Bean
+   @Profile("prod")
+   public DataSource jndiDataSource(){
+       ...
+   }
+   ```
+   (3)没有被`@Profile`注解修饰的bean始终都会被创建
+
+5. 
