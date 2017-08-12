@@ -73,4 +73,17 @@
    |`<util:properties>`|
    |`<util:property-path>`|
    |`<util:set>`|
-7. 
+7. 如何使用@ImportResource注解?
+   在Java配置类中要加载XML中的spring配置，可使用@ImportResource注解，如:
+   ```java
+   @ImportResource("classpath:<configuration-file-name>.xml")
+   ```
+8. 如何在spring的XML配置文件中引入另一个XML配置文件?
+   ```xml
+   <import resource="<configuration-file-name>.xml" />
+   ```
+9. 如何在spring的XML配置文件中引入一个Java配置类中的配置?
+   可以使用`<bean>`元素
+   ```xml
+   <bean class="<java-config-class-name>">
+   ```
