@@ -24,3 +24,20 @@
 
 3. 使用Spring提供的profile功能相比于maven的profiles的好处是?
    maven的profiles功能需要为每种环境分别构建应用。这会在环境迁移，尤其是`QA => 生产环境`的迁移过程中引入不稳定性。
+   而spring的profile致力于在运行时期(runtime)而不是构建期来确定具体bean的创建与否，因此一个部署单元可以适用于所有的环境。
+
+4. profile bean是什么? 如何使用?
+   可以将不同的bean的定义整理到一个或多个profile中，在将应用部署到每个环境时，确保对应的profile处于激活状态。
+   在Java配置中，可以使用`@Profile`注解指定某个bean属于哪一个profile，如:
+   (1)`@Profile`注解修饰类级别，这意味着这个Spring配置类中的bean只有在dev profile激活时才会创建。如果
+      `dev` profile没有被激活，则该配置类中所有带有`@Bean`注解的方法都会被忽略。
+   ```java
+   @Configuration
+   @Profile("dev")
+   public class DevelopmentProfileConfig {
+       @Bean
+       public DataSource dataSource(){
+           ...
+       }
+   }
+   ```
