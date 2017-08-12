@@ -39,3 +39,38 @@
        ...
    </bean>
    ```
+6. 如何启用util-命名空间? 如何使用util-命名空间?
+   ```xml
+   <beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+         http://www.springframework.org/schema/beans/spring-beans.xsd
+         http://www.springframework.org/schema/util
+         http://www.springframework.org/schema/util/spring-util.xsd">
+       ...
+   </beans>
+   ```
+   使用<util:list>
+   ```xml
+   <util-list id="list">
+        <value>"..."</value>
+        ...
+   </util-list>
+   ```
+   ```xml
+   <bean id="..."
+         class="..."
+    p:<list-attribute-name>-ref="list" 
+    ... />
+   ```
+   |util-命名空间中的元素|
+   |-------------------|
+   |`<util:constant>`|
+   |`<util:list>`|
+   |`<util:map>`|
+   |`<util:properties>`|
+   |`<util:property-path>`|
+   |`<util:set>`|
+7. 
