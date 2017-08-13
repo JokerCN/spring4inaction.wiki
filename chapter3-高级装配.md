@@ -162,4 +162,12 @@
    public @interface Creamy { } // @Cold 的定义类似
    ```
    `@Fruity`与`@Qualifier("fruity")`并不等同，不能混用。使用了自定义限定符注解修饰的bean，在自动装配时，
-   必须使用自定义限定符注解来限定。
+   必须使用自定义限定符注解来限定。（why??）
+
+11. bean的作用域
+    |bean的作用域|
+    |-----------|
+    |单例(Singleton): 默认作用域|
+    |原型(Prototype)|
+    |会话(Session)|
+    |请求(Request)|
