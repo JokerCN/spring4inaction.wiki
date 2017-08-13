@@ -68,3 +68,26 @@
 6. `@Conditional`注解有什么用?
    `@Conditional`注解可以被用到带有`@Bean`注解的方法上，如果给定条件计算结果为true(该条件与
    `@Conditional`绑定)，则创建这个bean，否则这个bean会被忽略。
+
+7. `Condition`接口包含什么方法? 参数可以提供哪些信息?
+   ```java
+   public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata){ ... }
+   ```
+   ```java
+   public interface ConditionContext {
+       BeanDefinitionRegistry getRegistry();
+       ConfigurableListableBeanFactory getBeanFactory();
+       Environment getEnvironment();
+       ResourceLoader getResourceLoader();
+       ClassLoader getClassLoader();
+   }
+   ```
+   ```java
+   public interface AnnotatedTypeMetadata {
+       boolean isAnnotated(String annotationType);
+       Map<String, Object> getAnnotationAttributes(String annotationType);
+       Map<String, Object> getAnnotationAttributes(String annotationType, boolean classValuesAsString);
+       MultiValueMap<String, Object> getAllAnnotationAttributes(String annotationType);
+       MultiValueMap<String, Object> getAllAnnotationAttributes(String annotationType, boolean classValueAsString);
+   }
+   ```
