@@ -73,6 +73,12 @@
    ```java
    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata){ ... }
    ```
+   通过ContextCondition, 可以获得如下信息:
+   (1) BeanDefinitionRegistry => 获取bean定义
+   (2) ConfigurableListableBeanFactory => 获取bean
+   (3) Environment => 获取环境变量
+   (4) ResourceLoader => 获取加载的资源
+   (5) ClassLoader => 获取加载的类
    ```java
    public interface ConditionContext {
        BeanDefinitionRegistry getRegistry();
@@ -89,5 +95,52 @@
        Map<String, Object> getAnnotationAttributes(String annotationType, boolean classValuesAsString);
        MultiValueMap<String, Object> getAllAnnotationAttributes(String annotationType);
        MultiValueMap<String, Object> getAllAnnotationAttributes(String annotationType, boolean classValueAsString);
+   }
+   ```
+8. Spring何时抛出`NoUniqueBeanDefinitionException`?
+   当Spring进行自动装配时，发现有多个可选值，此时Spring无法在多个可选值中做出选择，会抛出`NoUniqueBeanDefinitionException`。
+
+9. 如何解决装配时的歧义性问题?
+   (1) 可以将可选bean中的某一个设为首选(primary)bean
+   ```java
+   @Component
+   @Primary
+   public class IceCream implements Dessert { ... }
+   ```
+   或者在Java配置类中配置bean时，采用如下方式:
+   ```java
+   @Bean
+   @Primary
+   public Dessert IceCream() {
+       return new IceCream();
+   }
+   ```
+   在XML配置中，可以:
+   ```xml
+   <bean id="iceCream"
+         class = "...IceCream"
+         primary = "true" />
+   ```
+   当标志了多个首选bean，Spring也会抛出异常。
+   (2) 可使用限定符(Qualifier)来帮助Spring将可选的bean的范围缩小到只有一个bean
+   ```java
+   @Autowired
+   @Qualifier("iceCream")
+   public void setDessert(Dessert dessert) {
+       this.dessert = dessert;
+   }
+   ```
+   bean都有一个限定符，如果没有显式的指定，bean的限定符会与bean的ID相同。
+   可以为bean设置独立于其ID的限定符，即在bean声明上添加`@Qualifier`注解。
+   ```java
+   @Component
+   @Qualifier("cold")
+   public class IceCream implements Dessert { ... }
+   ```
+   ```java
+   @Bean
+   @Qualifier("cold")
+   public Dessert iceCream() {
+       return new IceCream();
    }
    ```
