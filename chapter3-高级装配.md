@@ -205,3 +205,24 @@
 
     由于牵涉到代理，proxyMode的可选类型有两个: ScopedProxyMode.INTERFACES => Java动态代理 以及 ScopedProxyMode.TARGET_CLASS 
     => CGLib
+
+    ```xml
+    <bean id="..."
+          class="..."
+          scope="session">
+        <aop:scoped-proxy proxy-target-class="false" /> <!-- 使用动态代理，即基于接口的代理 -->
+        <!-- <aop:scoped-proxy /> 默认情况下会使用CGLib模式 -->
+    </bean>
+    ```
+    记得要使用aop-命名空间，需要引入:
+    ```xml
+    <beans xmlns="http://www.springframework.org/schema/beans"
+           xmlns:aop="http://www.springframework.org/schema/aop"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.springframework.org/schema/beans
+                 http://www.springframework.org/schema/beans/spring-beans.xsd
+                 http://www.springframework.org/schema/aop
+                 http://www.springframework.org/schema/aop/spring-aop.xsd">
+         ...
+   </beans>
+   ```
