@@ -223,6 +223,6 @@
                  http://www.springframework.org/schema/beans/spring-beans.xsd
                  http://www.springframework.org/schema/aop
                  http://www.springframework.org/schema/aop/spring-aop.xsd">
-         ...
+         <!-- ... -->
    </beans>
    ```
