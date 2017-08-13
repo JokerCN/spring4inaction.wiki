@@ -172,3 +172,19 @@
     |原型(Prototype)|
     |会话(Session)|
     |请求(Request)|
+
+    可以使用@Scope来设置作用域，如:
+    ```java
+    @Component // => 组件扫描式
+    @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+    ...
+
+    @Bean // => 手动声明式
+    @Scope("prototype") // => 不建议使用
+    ```
+    ```xml
+    <bean id="..."
+          class = "..."
+          scope="prototype" />
+    ```
+    关于prototype作用域: 不论使用哪种方式来声明原型作用域，每次注入或从Spring Context中检索该bean的时候，都会创建新的实例。
