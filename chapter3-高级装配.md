@@ -226,3 +226,16 @@
          <!-- ... -->
    </beans>
    ```
+
+11. Spring如何使用外部配置文件?
+    注解方式可以使用`@PropertySource`, 如:
+    ```java
+    @Configuration
+    @PropertySource("classpath:/**/*.properties")
+    public class ExpressiveConfig {
+        
+        @Autowired
+        Environment env; //env.getProperty("property_name")
+    }
+    ```
+    `@PropertySource`中引用的`.properties`文件会被加载到`Environment`中。
