@@ -187,3 +187,21 @@
           scope="prototype" />
     ```
     关于prototype作用域: 不论使用哪种方式来声明原型作用域，每次注入或从Spring Context中检索该bean的时候，都会创建新的实例。
+
+12. 如何使用会话与请求作用域?
+    ```java
+    @Component
+    @Scope(
+        value = WebApplicationContext.SCOPE_SESSION, // => session
+        proxyMode = ScopedProxyMode.INTERFACES)
+    ...
+    ```
+    session作用域的声明会让Spring为Web应用中的每个会话创建一个实例，在当前会话相关的操作中，这个bean实际上相当于是单例的。
+    @Scope的proxyMode属性用于解决会话或请求作用域的bean注入到单例bean中所遇到的问题: 会话或请求作用域的bean依赖于每个会话
+    或请求存在，而单例bean的创建却是在应用启动时的(此时单例bean所依赖的session scope或者request scope的bean并不存在)。
+    
+    因此需要Spring在创建单例bean时，并注入一个实现了所依赖的会话或请求作用域bean接口的代理，并当单例类调用依赖于会话或请求作用域
+    bean的方法时，在代理类中获取当前session或request相关的bean，并将调用委托至这个bean。
+
+    由于牵涉到代理，proxyMode的可选类型有两个: ScopedProxyMode.INTERFACES => Java动态代理 以及 ScopedProxyMode.TARGET_CLASS 
+    => CGLib
