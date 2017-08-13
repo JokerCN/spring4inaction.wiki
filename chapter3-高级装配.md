@@ -272,3 +272,27 @@
     <!-- 如果使用xml配置，则可以使用context-命名空间中的context:property-placeholder -->
     <context:property-placeholder />
     ```
+
+13. 根据以下代码，判断bean的id
+    ```java
+    @Bean
+    public Circle getCircle(){
+        return new StandardCircle();
+    }
+    ```
+    ```java
+    public class StandardCircle implements Circle {
+
+        public StandardCircle() {}
+
+        @Override
+        public double getRadius() {
+            return 1.;
+        }
+    }
+    ```
+    bean的id应为getCircle，即当@Bean中为指定名字时，bean的id取生成方法的名字。
+    ```java
+    @Component // => 在配置类中使用ComponentScan扫描以自动装配的情况下，此处的bean的ID，为standardCircle
+    public class StandardCircle implements Circle { ... }
+    ```
