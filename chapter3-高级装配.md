@@ -64,3 +64,7 @@
    如果没有设置`spring.profile.active`那么spring将会查找`spring.profiles.default`的值。
    如果两者都没有设置，那么spring就只会创建没有被定义在profile中的bean。
    另外，spring支持**同时激活多个profile**
+
+6. `@Conditional`注解有什么用?
+   `@Conditional`注解可以被用到带有`@Bean`注解的方法上，如果给定条件计算结果为true(该条件与
+   `@Conditional`绑定)，则创建这个bean，否则这个bean会被忽略。
