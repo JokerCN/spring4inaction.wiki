@@ -144,3 +144,20 @@
        return new IceCream();
    }
    ```
+10. 为什么需要自定义的限定符注解? 如何使用?
+   当根据类的特性对其生成的bean的限定符命名时，可能会遇到有多个bean具有相同特性，也因此
+   需要有相同的限定符。此时单个限定符已经无法满足Spring自动装配时需要消除歧义性的需求，
+   然而Java本身并不支持在同一修饰对象上的多个相同注解的重复使用。因此，可以引入自定义的限定符注解。
+   ```java
+   @Component
+   @Cold // => @Qualifier("cold")
+   @Creamy // => @Qualifier("creamy")
+   public class IceCream implements Dessert { ... }
+   ```
+   ```java
+   @Target({ElementType.CONSTRUCTOR, ElementType.FIELD,
+            ElementType.METHOD, ElementType.TYPE})
+   @Retention(RetentionPolicy.RUNTIME)
+   @Qualifier
+   public @interface Creamy { } // @Cold 的定义类似
+   ```
